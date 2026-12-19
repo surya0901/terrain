@@ -9,7 +9,15 @@ const SKY = 0xb9d7e8;
 
 const $ = (id) => document.getElementById(id);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch {
+  // No WebGL (an old device, or hardware acceleration turned off). Say so
+  // instead of leaving an empty page, and stop this module here.
+  $('stats').textContent = 'This page needs WebGL, which this browser has turned off or does not support.';
+  throw new Error('WebGL is not available');
+}
 // Phones report a pixel ratio of 3 or more. Rendering nine times the pixels
 // costs a lot for little visible gain, so cap it at 2.
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -19,7 +27,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 18, 42);
 
-const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+const FOV = 42; // vertical field of view on a landscape screen, in degrees
+const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
 camera.position.set(9, 7, 11);
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -89,6 +98,11 @@ function resize() {
   const { innerWidth: w, innerHeight: h } = window;
   renderer.setSize(w, h);
   camera.aspect = w / h;
+  // three.js fixes the vertical field of view, so on a tall phone screen the
+  // sides get cropped and the island no longer fits. Below a square aspect,
+  // hold the horizontal view constant instead and widen the vertical one.
+  const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+  camera.fov = camera.aspect >= 1 ? FOV : THREE.MathUtils.radToDeg(2 * Math.atan(half / camera.aspect));
   camera.updateProjectionMatrix();
 }
 
