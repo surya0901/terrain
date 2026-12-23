@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BANDS, bandFor, buildMesh, fbm, hashString, heightmap, landShare, makeNoise } from '../src/terrain.js';
+import { BANDS, bandFor, buildMesh, fbm, hashString, heightmap, landShare, makeNoise, plant } from '../src/terrain.js';
 
 test('noise is deterministic, in range, and different per seed', () => {
   const a = makeNoise(1);
@@ -126,4 +126,15 @@ test('string seeds hash consistently', () => {
   assert.equal(hashString('edison'), hashString('edison'));
   assert.notEqual(hashString('edison'), hashString('Edison'));
   assert.ok(Number.isInteger(hashString('')) && hashString('') >= 0);
+});
+
+test('trees stand on grass or forest, and the same seed plants the same ones', () => {
+  const seed = hashString('monsoon');
+  const heights = heightmap({ seed });
+  const trees = plant(heights, 96, { seed });
+  assert.ok(trees.length > 50);
+  assert.deepEqual(trees, plant(heights, 96, { seed }));
+  for (const tree of trees) assert.ok(['grass', 'forest'].includes(bandFor(tree.height, 0.18).name));
+  // Raise the sea and the ones that would be standing in water are gone.
+  for (const tree of plant(heights, 96, { seed, seaLevel: 0.4 })) assert.ok(tree.height > 0.4);
 });

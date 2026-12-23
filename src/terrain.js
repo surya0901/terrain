@@ -150,6 +150,31 @@ export function buildMesh(heights, size, { width = 10, peak = 2.6, seaLevel = 0.
   return { positions, bands, triangles: cells * 2 };
 }
 
+// Where the trees stand. Every spot is a point on the grid, moved a little so
+// they do not line up, and kept only where the ground is right for a tree:
+// above the beach, below the bare rock, and not on a cliff.
+export function plant(heights, size, { seed, seaLevel = 0.18, most = 520 } = {}) {
+  const n = size + 1;
+  const rand = mulberry32(seed ^ 0x7ee5);
+  // A second, coarser noise decides where the woods are, so there are clearings too.
+  const woods = makeNoise(seed ^ 0x3a17);
+  const trees = [];
+  for (let tries = 0; tries < most * 14 && trees.length < most; tries++) {
+    const x = rand() * (size - 2) + 1;
+    const y = rand() * (size - 2) + 1;
+    const [i, j] = [Math.floor(x), Math.floor(y)];
+    const [tx, ty] = [x - i, y - j];
+    const [a, b, c, d] = [heights[j * n + i], heights[j * n + i + 1], heights[(j + 1) * n + i], heights[(j + 1) * n + i + 1]];
+    const height = (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+    const { name } = bandFor(height, seaLevel);
+    if (name !== 'grass' && name !== 'forest') continue;
+    if (Math.max(a, b, c, d) - Math.min(a, b, c, d) > 0.055) continue;
+    if (woods(x * 0.11, y * 0.11) < (name === 'forest' ? 0.34 : 0.55)) continue;
+    trees.push({ u: x / size, v: y / size, height, scale: 0.65 + rand() * 0.7, shade: rand() });
+  }
+  return trees;
+}
+
 // Share of the map above water, for the readout.
 export function landShare(heights, seaLevel) {
   let land = 0;

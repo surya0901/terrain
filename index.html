@@ -4,121 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Islands</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13l5-8 3 4 2-3 4 7z' fill='%236fa860'/%3E%3C/svg%3E" />
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        overflow: hidden;
-        background: #b9d7e8;
-        font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
-        color: #1c2a33;
-      }
-
-      canvas {
-        display: block;
-      }
-
-      .panel {
-        position: fixed;
-        top: 1rem;
-        left: 1rem;
-        width: 15rem;
-        padding: 0.9rem 1rem 1rem;
-        background: rgb(255 255 255 / 0.82);
-        backdrop-filter: blur(6px);
-        border-radius: 10px;
-      }
-
-      h1 {
-        margin: 0 0 0.6rem;
-        font-size: 1rem;
-      }
-
-      label {
-        display: block;
-        margin-top: 0.6rem;
-        font-size: 0.8125rem;
-        color: #4b5b65;
-      }
-
-      label output {
-        float: right;
-        font-variant-numeric: tabular-nums;
-      }
-
-      input[type='text'],
-      input[type='range'] {
-        box-sizing: border-box;
-        width: 100%;
-        margin-top: 0.2rem;
-        font: inherit;
-      }
-
-      input[type='text'] {
-        padding: 0.35rem 0.5rem;
-        border: 1px solid #c3ced4;
-        border-radius: 6px;
-      }
-
-      input[type='range'] {
-        accent-color: #3f7a4d;
-      }
-
-      .row {
-        display: flex;
-        gap: 0.5rem;
-        margin-top: 0.9rem;
-      }
-
-      button {
-        flex: 1;
-        padding: 0.45rem;
-        font: inherit;
-        color: #fff;
-        background: #1c2a33;
-        border: 0;
-        border-radius: 6px;
-        cursor: pointer;
-      }
-
-      button.quiet {
-        color: #1c2a33;
-        background: #dfe7eb;
-      }
-
-      .stats {
-        margin: 0.8rem 0 0;
-        color: #4b5b65;
-        font-size: 0.75rem;
-      }
-
-      @media (max-width: 560px) {
-        .panel {
-          top: auto;
-          bottom: 0.75rem;
-          left: 0.75rem;
-          right: 0.75rem;
-          width: auto;
-        }
-      }
-    </style>
+    <meta name="description" content="Type any word and an island comes up out of the sea. The same word always makes the same island." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13l5-8 3 4 2-3 4 7z' fill='%23f2784b'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <form class="panel" onsubmit="return false">
-      <h1>Islands</h1>
-      <label for="seed">Seed (any text)</label>
-      <input id="seed" type="text" value="edison" maxlength="40" spellcheck="false" />
-      <label for="rough">Roughness <output id="rough-out"></output></label>
-      <input id="rough" type="range" min="0.3" max="0.7" step="0.01" value="0.5" />
-      <label for="sea">Sea level <output id="sea-out"></output></label>
-      <input id="sea" type="range" min="0.05" max="0.45" step="0.01" value="0.18" />
-      <div class="row">
-        <button id="random" type="button">New island</button>
-        <button id="spin" type="button" class="quiet" aria-pressed="true">Spin</button>
+    <form onsubmit="return false">
+      <input id="seed" type="text" value="monsoon" maxlength="24" spellcheck="false" autocomplete="off" aria-label="Type any word to get its island" />
+      <div class="controls">
+        <button id="random" type="button">another island</button>
+        <label for="rough">rough <input id="rough" type="range" min="0.3" max="0.7" step="0.01" value="0.5" /></label>
+        <label for="sea">sea <input id="sea" type="range" min="0.05" max="0.45" step="0.01" value="0.18" /></label>
+        <button id="spin" type="button" aria-pressed="true">stop turning</button>
+        <a href="https://github.com/surya0901/terrain">code</a>
       </div>
-      <p id="stats" class="stats"></p>
+      <p id="stats" role="status"></p>
     </form>
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -1,0 +1,107 @@
+@font-face {
+  font-family: Grace;
+  src: url(/grace.woff2) format('woff2');
+}
+@font-face {
+  font-family: Figtree;
+  src: url(/figtree.woff2) format('woff2');
+  font-weight: 300 900;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #7cc6ee;
+  color: #fff;
+  font: 600 15px/1.4 Figtree, system-ui, sans-serif;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+form {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+form > *,
+.controls > * {
+  pointer-events: auto;
+}
+#seed {
+  position: absolute;
+  top: clamp(6px, 3vmin, 34px);
+  left: 0;
+  width: 100%;
+  padding: 0 24px;
+  border: 0;
+  background: none;
+  color: inherit;
+  /* A long word gets smaller letters, set in main.js. */
+  font: 400 calc(var(--size, 1) * min(30vmin, 24vw)) / 1.05 Grace, cursive;
+  text-align: center;
+  caret-color: #fff;
+  outline: none;
+}
+.controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 26px;
+  padding: 18px 20px max(18px, env(safe-area-inset-bottom));
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+input[type='range'] {
+  width: 104px;
+  accent-color: #fff;
+}
+button,
+a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+#seed:focus-visible {
+  outline: none;
+}
+#stats:empty {
+  display: none;
+}
+#stats {
+  position: absolute;
+  inset: 45% 24px auto;
+  text-align: center;
+}
+@media (max-width: 560px) {
+  .controls {
+    gap: 6px 18px;
+    font-size: 14px;
+  }
+  input[type='range'] {
+    width: 74px;
+  }
+}
