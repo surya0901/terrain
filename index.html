@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Islands</title>
+    <meta name="description" content="Type any word and an island comes up out of the sea. The same word always makes the same island." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13l5-8 3 4 2-3 4 7z' fill='%23f2784b'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-pquZpXfi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-M-I35IQ1.css">
+  </head>
+  <body>
+    <form onsubmit="return false">
+      <input id="seed" type="text" value="monsoon" maxlength="24" spellcheck="false" autocomplete="off" aria-label="Type any word to get its island" />
+      <div class="controls">
+        <button id="random" type="button">another island</button>
+        <label for="rough">rough <input id="rough" type="range" min="0.3" max="0.7" step="0.01" value="0.5" /></label>
+        <label for="sea">sea <input id="sea" type="range" min="0.05" max="0.45" step="0.01" value="0.18" /></label>
+        <button id="spin" type="button" aria-pressed="true">stop turning</button>
+        <a href="https://github.com/surya0901/terrain">code</a>
+      </div>
+      <p id="stats" role="status"></p>
+    </form>
+  </body>
+</html>
